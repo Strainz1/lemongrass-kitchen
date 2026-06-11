@@ -53,23 +53,23 @@ export default function Menu() {
       </Head>
 
       {/* Header */}
-      <header className="fixed top-0 w-full bg-white shadow-md z-50">
-        <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <header className="fixed top-0 w-full bg-gray-900 shadow-lg z-50">
+        <nav className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <Link href="/">
-            <a className="text-2xl font-bold text-green-700">🍋 Lemongrass Kitchen</a>
+            <a className="text-2xl font-bold text-amber-600">🍋 Lemongrass Kitchen</a>
           </Link>
-          <div className="flex gap-6">
+          <div className="flex gap-8 text-white">
             <Link href="/">
-              <a className="hover:text-green-700">Home</a>
+              <a className="hover:text-amber-600 transition font-medium">Home</a>
             </Link>
             <Link href="/menu">
-              <a className="text-green-700 font-semibold">Menu</a>
+              <a className="text-amber-600 font-medium">Menu</a>
             </Link>
             <Link href="/reservations">
-              <a className="hover:text-green-700">Reservations</a>
+              <a className="hover:text-amber-600 transition font-medium">Reservations</a>
             </Link>
             <Link href="/contact">
-              <a className="hover:text-green-700">Contact</a>
+              <a className="hover:text-amber-600 transition font-medium">Contact</a>
             </Link>
           </div>
         </nav>
@@ -77,26 +77,26 @@ export default function Menu() {
 
       <main className="pt-24">
         {/* Page Header */}
-        <section className="bg-gradient-to-r from-green-700 to-yellow-600 text-white py-12">
-          <div className="max-w-6xl mx-auto px-4">
-            <h1 className="text-4xl font-bold">🍜 Our Menu</h1>
-            <p className="text-lg mt-2">Authentic Malaysian, Thai & Asian flavors</p>
+        <section className="bg-gradient-to-b from-gray-900 to-gray-800 text-white py-12">
+          <div className="max-w-7xl mx-auto px-6">
+            <h1 className="text-4xl font-bold">Our Menu</h1>
+            <p className="text-lg text-amber-600 mt-2">Authentic Malaysian, Thai & Asian Cuisine</p>
           </div>
         </section>
 
         {/* Menu Content */}
-        <section className="py-12">
-          <div className="max-w-6xl mx-auto px-4">
+        <section className="py-16 bg-gray-900">
+          <div className="max-w-7xl mx-auto px-6">
             {/* Category Tabs */}
-            <div className="flex flex-wrap gap-2 mb-8 justify-center">
+            <div className="flex flex-wrap gap-2 mb-12 justify-center">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-lg font-semibold transition ${
+                  className={`px-6 py-2 rounded-lg font-semibold transition ${
                     selectedCategory === category
-                      ? 'bg-green-700 text-white'
-                      : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                      ? 'bg-amber-600 text-white'
+                      : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                   }`}
                 >
                   {category}
@@ -107,32 +107,32 @@ export default function Menu() {
             {/* Menu Items */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {menuData[selectedCategory].map((item, index) => (
-                <div key={index} className="bg-white border-l-4 border-green-700 p-6 rounded-lg shadow hover:shadow-lg transition">
+                <div key={index} className="bg-gray-800 border-l-4 border-amber-600 p-6 rounded-lg hover:bg-gray-750 transition">
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-xl font-bold text-gray-800">{item.name}</h3>
-                    <span className="text-green-700 font-bold text-lg">{item.price}</span>
+                    <h3 className="text-xl font-bold text-white">{item.name}</h3>
+                    <span className="text-amber-600 font-bold text-lg">{item.price}</span>
                   </div>
-                  <p className="text-gray-600">{item.description}</p>
+                  <p className="text-gray-400">{item.description}</p>
                 </div>
               ))}
             </div>
 
-            {/* Note */}
-            <div className="mt-12 bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg">
-              <p className="text-gray-800">
-                <strong>🚫 No MSG:</strong> We never add MSG to our food for authentic, healthy flavors.
+            {/* Allergen Note */}
+            <div className="mt-16 bg-amber-700 border-l-4 border-amber-600 p-6 rounded-lg">
+              <p className="text-white mb-2">
+                <strong>⚠️ Allergen Information:</strong> All dishes may contain traces of common allergens. For detailed allergen information, please contact us at <strong>+44 20 7537 9392</strong>
               </p>
-              <p className="text-gray-800 mt-2">
-                <strong>🕌 HALAL Certified:</strong> All dishes are halal except where stated. We do not serve pork.
+              <p className="text-white">
+                <strong>✅ HALAL Certified:</strong> All dishes are halal except where stated. We do not serve pork.
               </p>
             </div>
 
             {/* Order CTA */}
-            <div className="mt-12 text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Order?</h2>
-              <p className="text-gray-600 mb-6">Order online for delivery or call us for pickup</p>
+            <div className="mt-16 text-center">
+              <h2 className="text-3xl font-bold text-white mb-4">Ready to Order?</h2>
+              <p className="text-gray-300 mb-6">Order online for delivery or call us for pickup</p>
               <Link href="/contact">
-                <a className="bg-green-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-800">
+                <a className="bg-amber-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-amber-700 transition inline-block">
                   Place an Order
                 </a>
               </Link>
@@ -142,24 +142,27 @@ export default function Menu() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12 mt-16">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <footer className="bg-gray-950 text-gray-300 py-12 border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h4 className="font-bold text-lg mb-4">🍋 Lemongrass Kitchen</h4>
-              <p className="text-gray-400">Authentic Malaysian restaurant since 2009</p>
+              <h4 className="font-bold text-lg text-amber-600 mb-4">Lemongrass Kitchen</h4>
+              <p className="text-sm">Authentic Malaysian restaurant</p>
             </div>
             <div>
-              <h4 className="font-bold text-lg mb-4">Hours</h4>
-              <p className="text-gray-400">Mon-Sun: 11:30 AM - 10:00 PM</p>
+              <h4 className="font-bold text-lg text-amber-600 mb-4">Location</h4>
+              <p className="text-sm">185 Marsh Wall, London, E14 9SH</p>
             </div>
             <div>
-              <h4 className="font-bold text-lg mb-4">Contact</h4>
-              <p className="text-gray-400">📍 Canary Wharf, London</p>
-              <p className="text-gray-400">📞 +44 20 XXXX XXXX</p>
+              <h4 className="font-bold text-lg text-amber-600 mb-4">Hours</h4>
+              <p className="text-sm">Mon-Sun: 11:30 AM - 10:00 PM</p>
+            </div>
+            <div>
+              <h4 className="font-bold text-lg text-amber-600 mb-4">Contact</h4>
+              <p className="text-sm">+44 20 7537 9392</p>
             </div>
           </div>
-          <div className="border-t border-gray-700 pt-8 text-center text-gray-400">
+          <div className="border-t border-gray-800 pt-8 text-center text-sm">
             <p>&copy; 2024 Lemongrass Kitchen. All rights reserved.</p>
           </div>
         </div>
